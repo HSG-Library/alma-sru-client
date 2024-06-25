@@ -155,14 +155,10 @@ If you build with Maven, add the following to your `pom.xml`:
 		<plugin>
 			<groupId>org.apache.maven.plugins</groupId>
 			<artifactId>maven-compiler-plugin</artifactId>
-			<version>3.11.0</version>
+			<version>3.13.0</version>
 			<configuration>
 				<source>17</source>
 				<target>17</target>
-				<generatedSourcesDirectory>${project.build.directory}/generated-sources</generatedSourcesDirectory>
-				<compilerArgs>
-					<arg>-Ajava.io.tmpdir=${project.build.directory}/generated-sources</arg>
-				</compilerArgs>
 			</configuration>
 			<executions>
 				<execution>
@@ -182,7 +178,7 @@ If you build with Maven, add the following to your `pom.xml`:
 		<plugin>
 			<groupId>org.codehaus.mojo</groupId>
 			<artifactId>exec-maven-plugin</artifactId>
-			<version>3.1.0</version>
+			<version>3.3.0</version>
 			<executions>
 				<execution>
 					<id>generate</id>
@@ -198,15 +194,34 @@ If you build with Maven, add the following to your `pom.xml`:
 					<!--sru base url  -->
 					<argument>https://your-domain.alma.exlibrisgroup.com/view/sru/YOUR-INST</argument>
 					<!--output directory -->
-					<argument>target/generated-sources/</argument>
+					<argument>target/generated-sru-idx/</argument>
 				</arguments>
 			</configuration>
 		</plugin>
+		<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>3.3.0</version>
+				<executions>
+					<execution>
+						<id>add-sources</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>add-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>${project.build.directory}/generated-sru-idx</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 	</plugins>
 </build>
 ```
 Or without Maven, manually call the generator by running the following code:
-```java 
+```java
 import ch.unisg.library.systemlibrarian.sru.generator.SruIndexGenerator;
 import java.nio.file.Path;
 

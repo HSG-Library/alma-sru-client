@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>ch.unisg.library.systemlibrarian</groupId>
@@ -14,19 +14,21 @@
 		<maven.compiler.target>17</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- dependency versions -->
-		<version.logback-classic>1.4.11</version.logback-classic>
-		<version.commons-lang3>3.13.0</version.commons-lang3>
-		<version.fastexcel>0.16.1</version.fastexcel>
+		<version.logback-classic>1.5.6</version.logback-classic>
+		<version.commons-lang3>3.14.0</version.commons-lang3>
+		<version.commons-io>2.16.1</version.commons-io>
+		<version.fastexcel>0.18.0</version.fastexcel>
 		<version.urlbuilder>2.0.9</version.urlbuilder>
 		<version.javapoet>1.13.0</version.javapoet>
-		<version.jakarta-annotation-api>3.0.0-M1</version.jakarta-annotation-api>
-		<version.junit-jupiter>5.10.1</version.junit-jupiter>
+		<version.jakarta-annotation-api>3.0.0</version.jakarta-annotation-api>
+		<version.junit-jupiter>5.11.0-M2</version.junit-jupiter>
 		<version.mockserver>5.15.0</version.mockserver>
-		<version.maven-compiler-plugin>3.11.0</version.maven-compiler-plugin>
-		<version.maven-surefire-plugin>3.2.2</version.maven-surefire-plugin>
-		<version.exec-maven-plugin>3.1.0</version.exec-maven-plugin>
+		<version.maven-compiler-plugin>3.13.0</version.maven-compiler-plugin>
+		<version.maven-surefire-plugin>3.3.0</version.maven-surefire-plugin>
+		<version.exec-maven-plugin>3.3.0</version.exec-maven-plugin>
 		<version.maven-source-plugin>3.3.0</version.maven-source-plugin>
 		<version.maven-resources-plugin>3.3.1</version.maven-resources-plugin>
+		<version.maven-buil-helper-plugin>3.6.0</version.maven-buil-helper-plugin>
 	</properties>
 	<!--
 		check for updates, but only in versions, managed in the properties:
@@ -45,6 +47,11 @@
 			<groupId>org.apache.commons</groupId>
 			<artifactId>commons-lang3</artifactId>
 			<version>${version.commons-lang3}</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>${version.commons-io}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dhatim</groupId>
@@ -101,12 +108,12 @@
 				<configuration>
 					<source>17</source>
 					<target>17</target>
-					<generatedSourcesDirectory>${project.build.directory}/generated-sources</generatedSourcesDirectory>
-					<compilerArgs>
-						<arg>-Ajava.io.tmpdir=${project.build.directory}/generated-sources</arg>
-					</compilerArgs>
 				</configuration>
 				<executions>
+					<!--
+					compile the source generator in the generate-sources phase,
+					so the generator is ready to be used by the exec plugin.
+					 -->
 					<execution>
 						<id>compile-source-generator</id>
 						<phase>generate-sources</phase>
@@ -140,9 +147,28 @@
 						<!--sru base url  -->
 						<argument>https://slsp-hsg.alma.exlibrisgroup.com/view/sru/41SLSP_HSG</argument>
 						<!--output directory -->
-						<argument>target/generated-sources/</argument>
+						<argument>target/generated-sru-idx/</argument>
 					</arguments>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>build-helper-maven-plugin</artifactId>
+				<version>${version.maven-buil-helper-plugin}</version>
+				<executions>
+					<execution>
+						<id>add-sources</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>add-source</goal>
+						</goals>
+						<configuration>
+							<sources>
+								<source>${project.build.directory}/generated-sru-idx</source>
+							</sources>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

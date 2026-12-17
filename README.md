@@ -3,6 +3,18 @@
 # Alma SRU client
 The Alma SRU Client is a Java library that simplifies working with the Alma SRU interface.
 
+[!WARNING]
+> **This repository is archived and no longer maintained.**
+>
+> The library has been ported to TypeScript/Node.js and now lives in
+> [HSG-Library/alma-sru-client-node](https://github.com/HSG-Library/alma-sru-client-node).
+> The Java version (tag `0.3.0`) remains available via JitPack until the last
+> Java consumers have been migrated. New features and bug fixes go into the
+> Node version only.
+>
+> Known issue: this version's index generator is broken (the Alma index
+> `interface` is a Java keyword), so the build currently fails.
+
 ## Main features:
 - Generates classes for all searchable indexes found via the explain operation
 - Provides a query builder for constructing queries using the generated index classes
